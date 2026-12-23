@@ -541,7 +541,7 @@ canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;m
 <script>
 /* ===================== CONFIG ===================== */
 // URL ของ Google Apps Script (Web app) — ใส่หลัง deploy (ใช้ Code.gs ตัวเดิมได้เลย)
-const SHEET_URL = '';
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyNdTi6n05u9gAEnz8Loe6IDlVlsB1Q2FhlLdDeTXxHZ9SlI7W2UmIcMlG_F2TAjBd5Iw/exec';
 const MAX_PLAYS = 2;
 
 // คลิปเสียงอวยพรจาก RIIZE: เด้งขึ้นเมื่อกดของตกแต่งที่ลอยมาระหว่างห่อของขวัญ (วนครบทุกคนแล้วสุ่มรอบใหม่)
@@ -806,14 +806,20 @@ const playsOf=n=>Math.max(+localStorage.getItem(key(n))||0,+localStorage.getItem
 const playsLeft=()=>Math.max(0,MAX_PLAYS-playsOf($('#name').value));
 function updLeft(){const t=`ห่อของขวัญได้อีก ${playsLeft()} จาก ${MAX_PLAYS} กล่อง`;$('#left').textContent=t;$('#left2').textContent=t;$('#left3').textContent=t}
 $('#name').oninput=updLeft;
+// ส่งคำอธิษฐาน: ถ้าเน็ตหลุด/คนเข้าเยอะ จะเช็กก่อนว่าบันทึกไปแล้วหรือยัง แล้วค่อยส่งซ้ำ (สูงสุด 3 ครั้ง)
+async function sendWish(e){for(let i=0;i<3;i++){
+  try{return await(await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(e)})).json()}catch(err){}
+  await new Promise(r=>setTimeout(r,1000*(i+1)));
+  try{const d=await(await fetch(`${SHEET_URL}?dev=${encodeURIComponent(e.dev)}`)).json();if((d.items||[]).some(x=>+x.ts===e.ts))return{ok:true}}catch(err){}}
+ return{ok:false,reason:'net'}}
 $('#send').onclick=async()=>{const n=$('#name').value.trim(),w=$('#wish').value.trim(),o=curO(),btn=$('#send');
  if(!n||!w){$('#err').textContent='กรอกชื่อและคำอธิษฐานก่อนนะ';return}
  if(hasBad(n+' '+w)){$('#err').textContent='ข้อความมีคำที่ไม่เหมาะสม กรุณาแก้ไขก่อนส่ง';return}
  if(playsOf(n)>=MAX_PLAYS){$('#err').textContent=`ห่อครบ ${MAX_PLAYS} กล่องแล้ว ขอบคุณที่มาช่วยซานต้านะ`;return}
  $('#err').textContent='';btn.disabled=true;btn.textContent='กำลังส่ง...';
  const e={name:n,wish:w,o,ts:Date.now(),dev:devId};let ok=true;
- if(SHEET_URL){try{const d=await(await fetch(SHEET_URL,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(e)})).json();
-  if(d&&d.ok===false){ok=false;$('#err').textContent=d.reason==='limit'?`เครื่องนี้ห่อครบ ${MAX_PLAYS} กล่องแล้ว`:d.reason==='bad'?'ข้อความมีคำที่ไม่เหมาะสม':'ส่งไม่สำเร็จ ลองใหม่อีกครั้ง'}}catch(err){}}
+ if(SHEET_URL){const d=await sendWish(e);
+  if(!d.ok){ok=false;$('#err').textContent=d.reason==='limit'?`เครื่องนี้ห่อครบ ${MAX_PLAYS} กล่องแล้ว`:d.reason==='bad'?'ข้อความมีคำที่ไม่เหมาะสม':'ส่งไม่สำเร็จ ลองกดส่งอีกครั้งนะ'}}
  btn.disabled=false;btn.textContent='ใส่ลงกล่อง แล้วเริ่มห่อ 🎀';if(!ok)return;
  const c=playsOf(n)+1;localStorage.setItem(key(n),c);localStorage.setItem('xmas_plays_dev',c);
  mine.push(e);localStorage.setItem('xmas_mine',JSON.stringify(mine.slice(-10)));
@@ -1037,10 +1043,10 @@ async function getMine(){let a=[];if(SHEET_URL){try{a=(await(await fetch(`${SHEE
 async function wallLoad(){const box=$('#wallList'),pg=$('#wpager'),none=t=>`<p class="sub" style="grid-column:1/-1">${t}</p>`;
  box.innerHTML=none('กำลังโหลด...');
  if(wMode==='mine'){myList=await getMine();pg.innerHTML='';box.innerHTML=myList.length?myList.map(e=>noteHTML(e,1)).join(''):none('ยังไม่มีโปสการ์ดในเครื่อง/เบราว์เซอร์นี้');return}
- let items=[],tot=0;
- if(SHEET_URL){try{const d=await(await fetch(`${SHEET_URL}?offset=${(wPage-1)*WPAGE}&limit=${WPAGE}&q=${encodeURIComponent(wQ)}`)).json();items=d.items;tot=d.total}catch(e){}}
+ let items=[],tot=0,fail=false;
+ if(SHEET_URL){try{const d=await(await fetch(`${SHEET_URL}?offset=${(wPage-1)*WPAGE}&limit=${WPAGE}&q=${encodeURIComponent(wQ)}`)).json();items=d.items;tot=d.total}catch(e){fail=true}}
  else{const q=wQ.toLowerCase(),a=mine.filter(e=>!q||e.name.toLowerCase().includes(q)).sort((x,y)=>y.ts-x.ts);tot=a.length;items=a.slice((wPage-1)*WPAGE,wPage*WPAGE)}
- wPages=Math.max(1,Math.ceil(tot/WPAGE));box.innerHTML=items.length?items.map(e=>noteHTML(e)).join(''):none('ไม่พบคำอธิษฐาน');
+ wPages=Math.max(1,Math.ceil(tot/WPAGE));box.innerHTML=items.length?items.map(e=>noteHTML(e)).join(''):none(fail?'โหลดไม่สำเร็จ ลองใหม่อีกครั้งนะ':'ไม่พบคำอธิษฐาน');
  pg.innerHTML=wPages>1?`<button class="ghost" ${wPage<=1?'disabled':''} onclick="wallGo(${wPage-1})">‹ ก่อนหน้า</button><span>หน้า ${wPage} / ${wPages}</span><button class="ghost" ${wPage>=wPages?'disabled':''} onclick="wallGo(${wPage+1})">ถัดไป ›</button>`:''}
 
 loadBelt();

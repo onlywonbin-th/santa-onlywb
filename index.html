@@ -287,7 +287,7 @@ input[type=text],textarea{width:100%;font:inherit;padding:12px;border-radius:12p
 @keyframes sway{from{transform:translateX(-14px) rotate(-12deg)}to{transform:translateX(14px) rotate(12deg)}}
 
 /* player คลิปเสียง + คำแปล */
-#player{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translate(-50%,160%);width:min(470px,92vw);background:#fffaf0;color:#3a2a1a;border-radius:18px;padding:12px 14px;z-index:36;box-shadow:0 14px 40px #000b;transition:transform .45s cubic-bezier(.3,1.4,.5,1);display:flex;gap:12px;align-items:center}
+#player{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translate(-50%,160%);width:max-content;min-width:min(430px,92vw);max-width:min(560px,92vw);background:#fffaf0;color:#3a2a1a;border-radius:18px;padding:12px 14px;z-index:36;box-shadow:0 14px 40px #000b;transition:transform .45s cubic-bezier(.3,1.4,.5,1);display:flex;gap:12px;align-items:center}
 #player.on{transform:translate(-50%,0)}
 #plAv{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,#d8343f,#f4a259)}
 #player .pb{flex:1;min-width:0}
@@ -556,7 +556,7 @@ const CLIPS = [
  {name:'Sungchan',src:'', subs:[[0,'메리 크리스마스!','เมอร์รี่คริสต์มาส!']]},
  {name:'Wonbin',  src:'clip/wonbin.mp3', subs:[[0,'','เมอร์รี่คริสต์มาส! Ho Ho Ho Ho 🎅🏻\nขอให้มีความสุขในวันคริสต์มาสนะครับ']]},   // \n = ขึ้นบรรทัดใหม่
  {name:'Sohee',   src:'', subs:[[0,'메리 크리스마스!','เมอร์รี่คริสต์มาส!']]},
- {name:'Anton',   src:'', subs:[[0,'Merry Christmas!','สุขสันต์วันคริสต์มาสนะ!']]}
+ {name:'Anton', src:'clip/anton.mp3', subs:[[0,'','Merry Christmas!\nผมขอให้ทุกคนมีความสุข สุขภาพแข็งแรง และมีช่วงเวลาที่แสนวิเศษในวันคริสต์มาสปีนี้นะครับ บ๊ายบาย']]}
 ];
 
 // ของขวัญที่ให้เลือกใส่กล่อง — แก้ชื่อที่ label ได้เลย (id ห้ามซ้ำ และห้ามเปลี่ยนหลังเปิดใช้งาน)

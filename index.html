@@ -293,14 +293,16 @@ input[type=text],textarea{width:100%;font:inherit;padding:12px;border-radius:12p
 #player .pb{flex:1;min-width:0}
 #player .pn{font-size:13px;color:#a8323b;font-weight:700;display:flex;align-items:center;gap:8px}
 #plKo{font-size:13px;color:#7a6a58;margin-top:2px}
-#plTh{font-size:16px;font-weight:600;margin-top:1px}
+#plTh{font-size:16px;font-weight:600;margin-top:1px;white-space:pre-line}
 #plNote{font-size:11px;color:#a08a70}
+body:has(#player.on) .view{padding-bottom:190px}   /* เผื่อที่ให้เลื่อนปุ่มพ้นกล่องเสียง */
 .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
 .eq i{width:3px;height:4px;background:#a8323b;border-radius:2px}
 #player.playing .eq i{animation:eq .7s ease-in-out infinite alternate}
 .eq i:nth-child(2){animation-delay:.2s!important}.eq i:nth-child(3){animation-delay:.4s!important}.eq i:nth-child(4){animation-delay:.1s!important}
 @keyframes eq{to{height:12px}}
 #plX{background:none;box-shadow:none;color:#a08a70;padding:4px 8px;font-size:20px;align-self:flex-start}
+@media(max-width:480px){#player{gap:9px;padding:10px 10px 10px 12px}#plAv{flex-basis:42px;height:42px;font-size:18px}#plTh{font-size:13.5px}#plX{position:absolute;top:6px;right:6px;padding:2px 8px}}
 
 /* ---------- ④ ซานต้า ---------- */
 .scene{position:relative;height:min(58vh,440px);max-width:900px;margin:10px auto;border-radius:24px;overflow:hidden;background:radial-gradient(#fff 1px,transparent 1.6px) 0 0/46px 46px,radial-gradient(#fff9 1px,transparent 1.4px) 23px 17px/58px 58px,linear-gradient(#0b1733,#22406c 70%,#3c5f8c);box-shadow:0 16px 40px #0008}
@@ -552,7 +554,7 @@ const CLIPS = [
  {name:'Shotaro', src:'', subs:[[0,'Merry Christmas!','สุขสันต์วันคริสต์มาสนะ!']]},
  {name:'Eunseok', src:'', subs:[[0,'메리 크리스마스!','เมอร์รี่คริสต์มาส!']]},
  {name:'Sungchan',src:'', subs:[[0,'메리 크리스마스!','เมอร์รี่คริสต์มาส!']]},
- {name:'Wonbin',  src:'', subs:[[0,'메리 크리스마스!','เมอร์รี่คริสต์มาส!']]},
+ {name:'Wonbin',  src:'clip/wonbin.mp3', subs:[[0,'','เมอร์รี่คริสต์มาส! Ho Ho Ho Ho 🎅🏻\nขอให้มีความสุขในวันคริสต์มาสนะครับ']]},   // \n = ขึ้นบรรทัดใหม่
  {name:'Sohee',   src:'', subs:[[0,'메리 크리스마스!','เมอร์รี่คริสต์มาส!']]},
  {name:'Anton',   src:'', subs:[[0,'Merry Christmas!','สุขสันต์วันคริสต์มาสนะ!']]}
 ];
@@ -866,12 +868,13 @@ let order=[],oi=0,plT=null;
 function nextClip(){if(oi>=order.length){const prev=order[order.length-1];order=CLIPS.map((_,i)=>i).sort(()=>Math.random()-.5);if(order.length>1&&order[0]===prev)order.push(order.shift());oi=0}return CLIPS[order[oi++]]}
 function endClip(){const P=$('#player');P.classList.remove('playing');clearTimeout(plT);plT=setTimeout(()=>P.classList.remove('on'),2600)}
 function stopClip(){clearTimeout(plT);clearInterval(plT);AUD.pause();$('#player').classList.remove('on','playing')}
-function playClip(){const c=nextClip(),P=$('#player');clearTimeout(plT);clearInterval(plT);AUD.pause();AUD.ontimeupdate=AUD.onended=null;
+function playClip(){if(AUD.src&&!AUD.paused&&!AUD.ended)return;   // คลิปจริงกำลังเล่นอยู่: ให้เล่นจนจบ ไม่ตัดกลางคัน
+ const c=nextClip(),P=$('#player');clearTimeout(plT);clearInterval(plT);AUD.pause();AUD.ontimeupdate=AUD.onended=AUD.onerror=null;
  $('#plName').textContent=c.name;$('#plAv').textContent=c.name[0];
  const subs=c.subs&&c.subs.length?c.subs:[[0,'','']],show=s=>{$('#plKo').textContent=s[1]||'';$('#plTh').textContent=s[2]||''};show(subs[0]);
  P.classList.add('on','playing');
  if(c.src){$('#plNote').textContent='';AUD.src=c.src;AUD.currentTime=0;AUD.play().catch(()=>{});
-  AUD.ontimeupdate=()=>{let s=subs[0];for(const q of subs)if(AUD.currentTime>=q[0])s=q;show(s)};AUD.onended=endClip}
+  AUD.ontimeupdate=()=>{let s=subs[0];for(const q of subs)if(AUD.currentTime>=q[0])s=q;show(s)};AUD.onended=AUD.onerror=endClip}
  else{$('#plNote').textContent='(ยังไม่ได้ใส่ไฟล์เสียง — ใส่ใน CLIPS)';ding();let i=0;
   plT=setInterval(()=>{if(++i<subs.length)show(subs[i]);else{clearInterval(plT);endClip()}},2800)}}
 $('#plX').onclick=stopClip;

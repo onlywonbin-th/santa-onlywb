@@ -287,12 +287,12 @@ input[type=text],textarea{width:100%;font:inherit;padding:12px;border-radius:12p
 @keyframes sway{from{transform:translateX(-14px) rotate(-12deg)}to{transform:translateX(14px) rotate(12deg)}}
 
 /* player คลิปเสียง + คำแปล */
-#player{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translate(-50%,160%);width:min(430px,92vw);background:#fffaf0;color:#3a2a1a;border-radius:18px;padding:12px 14px;z-index:36;box-shadow:0 14px 40px #000b;transition:transform .45s cubic-bezier(.3,1.4,.5,1);display:flex;gap:12px;align-items:center}
+#player{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translate(-50%,160%);width:min(470px,92vw);background:#fffaf0;color:#3a2a1a;border-radius:18px;padding:12px 14px;z-index:36;box-shadow:0 14px 40px #000b;transition:transform .45s cubic-bezier(.3,1.4,.5,1);display:flex;gap:12px;align-items:center}
 #player.on{transform:translate(-50%,0)}
 #plAv{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,#d8343f,#f4a259)}
 #player .pb{flex:1;min-width:0}
 #player .pn{font-size:13px;color:#a8323b;font-weight:700;display:flex;align-items:center;gap:8px}
-#plKo{font-size:13px;color:#7a6a58;margin-top:2px}
+#plKo{font-size:12px;color:#7a6a58;margin-top:2px}
 #plTh{font-size:16px;font-weight:600;margin-top:1px;white-space:pre-line}
 #plNote{font-size:11px;color:#a08a70}
 body:has(#player.on) .view{padding-bottom:190px}   /* เผื่อที่ให้เลื่อนปุ่มพ้นกล่องเสียง */
@@ -552,7 +552,7 @@ const MAX_PLAYS = 2;
 //  (ข้อความด้านล่างเป็นตัวอย่าง ให้แทนที่ด้วยคำพูดและคำแปลจริงของคลิป)
 const CLIPS = [
  {name:'Shotaro', src:'', subs:[[0,'Merry Christmas!','สุขสันต์วันคริสต์มาสนะ!']]},
- {name:'Eunseok', src:'', subs:[[0,'메리 크리스마스!','เมอร์รี่คริสต์มาส!']]},
+ {name:'Eunseok', src:'clip/eunseok.mp3', subs:[[0,'Merry Christmas! Semoga Natal kalian menyenangkan!','เมอร์รี่คริสต์มาส! 👋\nขอให้ทุกคนสนุกกับคริสต์มาสนะ!']]},
  {name:'Sungchan',src:'', subs:[[0,'메리 크리스마스!','เมอร์รี่คริสต์มาส!']]},
  {name:'Wonbin',  src:'clip/wonbin.mp3', subs:[[0,'','เมอร์รี่คริสต์มาส! Ho Ho Ho Ho 🎅🏻\nขอให้มีความสุขในวันคริสต์มาสนะครับ']]},   // \n = ขึ้นบรรทัดใหม่
  {name:'Sohee',   src:'', subs:[[0,'메리 크리스마스!','เมอร์รี่คริสต์มาส!']]},

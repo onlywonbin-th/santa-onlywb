@@ -274,7 +274,7 @@ input[type=text],textarea{width:100%;font:inherit;padding:12px;border-radius:12p
 @keyframes rise{to{transform:translateY(calc(-100vh - 160px))}}
 @keyframes sway{from{transform:translateX(-14px) rotate(-12deg)}to{transform:translateX(14px) rotate(12deg)}}
 
-#player{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translate(-50%,160%);width:max-content;min-width:min(430px,92vw);max-width:min(620px,92vw);background:#fffaf0;color:#3a2a1a;border-radius:18px;padding:12px 14px;z-index:36;box-shadow:0 14px 40px #000b;transition:transform .45s cubic-bezier(.3,1.4,.5,1);display:flex;gap:12px;align-items:center}
+#player{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 110px));width:max-content;min-width:min(430px,92vw);max-width:min(620px,92vw);background:#fffaf0;color:#3a2a1a;border-radius:18px;padding:12px 14px;z-index:36;box-shadow:0 14px 40px #000b;transition:transform .45s cubic-bezier(.3,1.4,.5,1);display:flex;gap:12px;align-items:center}
 #player.on{transform:translate(-50%,0)}
 #plAv{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,#d8343f,#f4a259)}
 #player .pb{flex:1;min-width:0}

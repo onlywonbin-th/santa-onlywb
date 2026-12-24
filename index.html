@@ -272,7 +272,7 @@ input[type=text],textarea{width:100%;font:inherit;padding:12px;border-radius:12p
 
 #player{position:fixed;left:50%;bottom:calc(40px + env(safe-area-inset-bottom));transform:translate(-50%,calc(100% + 110px));width:max-content;min-width:min(430px,92vw);max-width:min(620px,92vw);background:#fffaf0;color:#3a2a1a;border-radius:18px;padding:12px 14px;z-index:36;box-shadow:0 14px 40px #000b;transition:transform .45s cubic-bezier(.3,1.4,.5,1);display:flex;gap:12px;align-items:center}
 #player.on{transform:translate(-50%,0)}
-#plAv{flex:0 0 52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:22px;color:#fff;background:linear-gradient(135deg,#d8343f,#f4a259)}
+#plAv{flex:0 0 76px;width:76px;height:76px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#d8343f,#f4a259);border:3px solid #fff;box-shadow:0 0 0 2px #e9b44c,0 3px 8px #0003}
 #player .pb{flex:1;min-width:0}
 #player .pn{font-size:13px;color:#a8323b;font-weight:700;display:flex;align-items:center;gap:8px}
 #plKo{font-size:12px;color:#7a6a58;margin-top:2px}
@@ -285,7 +285,7 @@ body:has(#player.on) .view{padding-bottom:190px}
 .eq i:nth-child(2){animation-delay:.2s!important}.eq i:nth-child(3){animation-delay:.4s!important}.eq i:nth-child(4){animation-delay:.1s!important}
 @keyframes eq{to{height:12px}}
 #plX{background:none;box-shadow:none;color:#a08a70;padding:4px 8px;font-size:20px;align-self:flex-start}
-@media(max-width:480px){#player{gap:9px;padding:10px 10px 10px 12px}#plAv{flex-basis:42px;height:42px;font-size:18px}#plTh{font-size:13.5px}#plX{position:absolute;top:6px;right:6px;padding:2px 8px}}
+@media(max-width:480px){#player{gap:9px;padding:10px 10px 10px 12px}#plAv{flex-basis:54px;width:54px;height:54px}#plTh{font-size:13.5px}#plX{position:absolute;top:6px;right:6px;padding:2px 8px}}
 
 .scene{position:relative;height:min(58vh,440px);max-width:900px;margin:10px auto;border-radius:24px;overflow:hidden;background:radial-gradient(#fff 1px,transparent 1.6px) 0 0/46px 46px,radial-gradient(#fff9 1px,transparent 1.4px) 23px 17px/58px 58px,linear-gradient(#0b1733,#22406c 70%,#3c5f8c);box-shadow:0 16px 40px #0008}
 .moon{position:absolute;right:9%;top:10%;width:70px;height:70px;border-radius:50%;background:#fff6d5;box-shadow:0 0 50px #fff6d5aa}
@@ -606,7 +606,7 @@ canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;m
 <div class="tip" id="tip" role="dialog" aria-modal="true"></div>
 
 <div id="player" role="region" aria-label="คลิปเสียงอวยพร" aria-live="polite">
-  <div id="plAv"></div>
+  <img id="plAv" alt="">
   <div class="pb">
     <div class="pn"><span class="eq"><i></i><i></i><i></i><i></i></span><span>คำอวยพรจาก <span id="plName"></span></span></div>
     <div id="plKo"></div>
@@ -621,12 +621,12 @@ const SHEET_URL = 'https://script.google.com/macros/s/AKfycbyNdTi6n05u9gAEnz8Loe
 const MAX_PLAYS = 2;
 
 const CLIPS = [
- {name:'Shotaro', src:'clip/shotaro.mp3', subs:[[0,'','เมอร์รี่คริสต์มาส!\nดีใจมากที่ได้อยู่กับทุกคนแบบนี้ทุกปีครับ']]},
- {name:'Eunseok', src:'clip/eunseok.mp3', subs:[[0,'','เมอร์รี่คริสต์มาส! 👋\nขอให้ทุกคนสนุกกับคริสต์มาสนะ!']]},
- {name:'Sungchan', src:'clip/sungchan.mp3', subs:[[0,'','Merry Christmas 🎄🎅\nขอให้ทุกคนมีวันคริสต์มาสที่มีความสุข\nขอให้มีช่วงสิ้นปีที่เต็มไปด้วยความอบอุ่นนะครับ บ๊ายบาย 👋']]},
- {name:'Wonbin', src:'clip/wonbin.mp3?v=2', subs:[[0,'','เมอร์รี่คริสต์มาส! Ho Ho Ho Ho 🎅🏻\nขอให้มีความสุขในวันคริสต์มาสนะครับ']]},
- {name:'Sohee', src:'clip/sohee.mp3', subs:[[0,'','เมอร์รี่คริสต์มาส!\nขอให้มีฤดูหนาวที่อบอุ่นนะครับ บ๊ะบาย~']]},
- {name:'Anton', src:'clip/anton.mp3', subs:[[0,'','Merry Christmas!\nผมขอให้ทุกคนมีความสุข สุขภาพแข็งแรง และมีช่วงเวลาที่แสนวิเศษในวันคริสต์มาสปีนี้นะครับ บ๊ายบาย']]}
+ {name:'Shotaro', pic:'clip/shotaro.webp', src:'clip/shotaro.mp3', subs:[[0,'','เมอร์รี่คริสต์มาส!\nดีใจมากที่ได้อยู่กับทุกคนแบบนี้ทุกปีครับ']]},
+ {name:'Eunseok', pic:'clip/eunseok.webp', src:'clip/eunseok.mp3', subs:[[0,'','เมอร์รี่คริสต์มาส! 👋\nขอให้ทุกคนสนุกกับคริสต์มาสนะ!']]},
+ {name:'Sungchan', pic:'clip/sungchan.webp', src:'clip/sungchan.mp3', subs:[[0,'','Merry Christmas 🎄🎅\nขอให้ทุกคนมีวันคริสต์มาสที่มีความสุข\nขอให้มีช่วงสิ้นปีที่เต็มไปด้วยความอบอุ่นนะครับ บ๊ายบาย 👋']]},
+ {name:'Wonbin', pic:'clip/wonbin.webp', src:'clip/wonbin.mp3?v=2', subs:[[0,'','เมอร์รี่คริสต์มาส! Ho Ho Ho Ho 🎅🏻\nขอให้มีความสุขในวันคริสต์มาสนะครับ']]},
+ {name:'Sohee', pic:'clip/sohee.webp', src:'clip/sohee.mp3', subs:[[0,'','เมอร์รี่คริสต์มาส!\nขอให้มีฤดูหนาวที่อบอุ่นนะครับ บ๊ะบาย~']]},
+ {name:'Anton', pic:'clip/anton.webp', src:'clip/anton.mp3', subs:[[0,'','Merry Christmas!\nผมขอให้ทุกคนมีความสุข สุขภาพแข็งแรง และมีช่วงเวลาที่แสนวิเศษในวันคริสต์มาสปีนี้นะครับ บ๊ายบาย']]}
 ];
 
 const GIFTS = [
@@ -908,7 +908,7 @@ function startWrap(e){
  $('#wbItem').innerHTML=itemHTML(p.g,120);$('#wbTag').innerHTML=`To: Santa 🎅<br>From: ${esc(e.name)}`;
  $('#toSanta').hidden=true;$('#wbarI').style.width='0';$('#stageTxt').textContent='เตรียมกล่อง...';void wb.offsetWidth;
  let t=500;STAGES.forEach(([label,dur,cls,snd],i)=>{wrapTimers.push(setTimeout(()=>{wb.classList.add(cls);$('#stageTxt').textContent=label;$('#wbarI').style.width=((i+1)/STAGES.length*100)+'%';snd()},t));t+=dur});
- wrapTimers.push(setTimeout(()=>{wb.classList.add('done');$('#stageTxt').textContent='ห่อเสร็จแล้ว! สวยมากเลย 🎉 พร้อมส่งให้ซานต้า';$('#toSanta').hidden=false;
+ wrapTimers.push(setTimeout(()=>{wb.classList.add('done');$('#stageTxt').textContent='ห่อเสร็จแล้ว! สวยมากเลย 🎉 พร้อมส่งให้ซานต้า';$('#toSanta').hidden=false;showBtn();
   const r=wb.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,40);jingle(8)},t));
  startFloaters()}
 
@@ -937,12 +937,14 @@ const noPlay=e=>{if(e&&e.name==='NotAllowedError')endClip()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#player').classList.contains('playing')&&curClip&&AUD.paused&&!AUD.ended)AUD.play().catch(endClip)});
 let curClip=null;
 function loadClip(c){return c.load||(c.load=fetch(c.src).then(r=>{if(!r.ok)throw new Error('clip');return r.arrayBuffer()}).then(b=>c.url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(e=>{c.load=null;throw e}))}
-const preClips=()=>CLIPS.forEach(c=>{if(c.src)loadClip(c).catch(()=>{})});
+const preClips=()=>CLIPS.forEach(c=>{new Image().src=c.pic;if(c.src)loadClip(c).catch(()=>{})});
+function showBtn(){const b=$('#toSanta'),P=$('#player');if(curView!=='wrap'||b.hidden||!P.classList.contains('on'))return;
+ const y=b.getBoundingClientRect().bottom+scrollY+12-(innerHeight-parseFloat(getComputedStyle(P).bottom)-P.offsetHeight);if(y>scrollY)scrollTo({top:y,behavior:REDUCE?'auto':'smooth'})}
 function playClip(){if(AUD.src&&!AUD.paused&&!AUD.ended)return;
  const c=nextClip(),P=$('#player');clearTimeout(plT);clearInterval(plT);AUD.pause();AUD.ontimeupdate=AUD.onended=AUD.onerror=null;
- $('#plName').textContent=c.name;$('#plAv').textContent=c.name[0];
+ $('#plName').textContent=c.name;$('#plAv').src=c.pic;
  const subs=c.subs&&c.subs.length?c.subs:[[0,'','']],show=s=>{$('#plKo').textContent=s[1]||'';$('#plTh').textContent=s[2]||''};show(subs[0]);
- P.classList.add('on','playing');
+ P.classList.add('on','playing');showBtn();
  if(c.src){$('#plNote').textContent='';curClip=c;AUD.src=c.url||c.src;AUD.currentTime=0;AUD.play().catch(noPlay);
   AUD.ontimeupdate=()=>{let s=subs[0];for(const q of subs)if(AUD.currentTime>=q[0])s=q;show(s)};AUD.onended=endClip;
   AUD.onerror=()=>{const quit=()=>{AUD.pause();endClip()};if(AUD.src.startsWith('blob:'))return quit();

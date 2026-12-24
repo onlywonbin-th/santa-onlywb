@@ -733,7 +733,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeTip()});
 async function loadBelt(){
  if(!SHEET_URL){entries=mine.slice().sort((a,b)=>a.ts-b.ts);total=entries.length;return drawFactory()}
  drawFactory();
- try{const d=await(await fetch(`${SHEET_URL}?page=last`)).json();total=d.total;entries=d.items||[];
+ try{const d=await(await fetch(`${SHEET_URL}?offset=0&limit=30`)).json();total=d.total;entries=(d.items||[]).reverse();
   const k=new Set(entries.map(myKey)),lt=entries.length?entries[entries.length-1].ts:0;mine.forEach(e=>{if(e.ts>lt&&!k.has(myKey(e)))entries.push(e)});
   drawFactory()}catch(e){}}
 

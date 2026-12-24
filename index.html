@@ -36,6 +36,12 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #b07a1e}
 button.ghost{background:#7a142066;border:2px solid var(--cream);color:var(--cream);box-shadow:none}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,input:focus-visible,textarea:focus-visible,[role=button]:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hd{position:relative;max-width:600px;margin:0 auto}
+.bk,.bk:active{position:absolute;left:-4px;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;padding:0 0 6px;background:none;box-shadow:none;color:var(--cream);font-size:34px;line-height:1}
+.seg{display:flex;width:max-content;max-width:100%;margin:10px auto;padding:4px;gap:2px;border-radius:99px;background:#7a142080;border:1px solid #ffffff38}
+.seg button,.seg button:active{background:none;box-shadow:none;transform:none;color:var(--cream);font-size:14px;line-height:22px;padding:7px 16px}
+.seg button.on{background:var(--cream);color:#7a1420}
+.lk,.lk:active{display:block;margin:8px auto 0;padding:10px 18px;background:none;box-shadow:none;transform:none;color:var(--cream);font-size:15px;font-weight:400;text-decoration:underline;text-underline-offset:4px}
 nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6px}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .row span{align-self:center}
@@ -150,42 +156,31 @@ nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 6p
 .belt2 i{display:block;height:16px;border-radius:9px;background:radial-gradient(circle,#cfcfcf 0 2.5px,#4a4a4a 3px 6px,#2a2a2a 6.5px 7.5px,transparent 8px) 0 50%/24px 16px repeat-x,#d6d9db;animation:roll .9s linear infinite}
 @keyframes roll{to{background-position:24px 50%,0 0}}
 .ctrl{position:relative;flex:0 0 clamp(150px,33%,290px);z-index:2;margin-left:4px}
-.bluebox{position:relative;border-radius:24px;padding:18px 16px 20px;background:linear-gradient(160deg,#45b6f2,#1f88d4);box-shadow:inset 0 8px 12px #ffffff55,inset 0 -10px 16px #0a4f8a66,0 14px 24px #0004}
-.bluebox .screw{position:absolute;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f2f2f2,#8a8a8a);box-shadow:0 1px 1px #0005}
-.bluebox .top{display:grid;grid-template-columns:1fr 2.1fr 1fr;gap:8px;align-items:start}
-.bluebox .side{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:4px}
-.rb{width:clamp(18px,3.2vw,30px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a9a,#e8202f 60%,#a8101c);box-shadow:0 3px 0 #8a0f18,0 4px 6px #0004}
-.pill{width:100%;height:clamp(8px,1.3vw,13px);border-radius:5px;box-shadow:inset 0 2px 2px #fff9,0 2px 2px #0003}
-.pill.w{background:#f3f3f3}.pill.y{background:#f2c81d}
-.screen{aspect-ratio:1/.9;border-radius:10px;background:linear-gradient(#f7f8f9,#e1e4e6);box-shadow:inset 0 3px 6px #0002,0 0 0 4px #1a7cc4;display:grid;place-items:center;align-content:center;text-align:center;color:#1d5d97;font-weight:700;font-size:clamp(11px,1.9vw,16px);line-height:1.25;padding:6px}
-.screen small{display:block;font-weight:400;font-size:.78em;color:#58708a;margin-top:2px}
-.keypad{margin-top:14px;background:linear-gradient(#a0a0a0,#7f7f7f);border-radius:10px;padding:8px;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;box-shadow:inset 0 2px 4px #0003}
-.keypad span{height:clamp(8px,1.4vw,13px);border-radius:4px;box-shadow:inset 0 2px 2px #fff9,0 2px 0 #0003;cursor:pointer;pointer-events:auto}
-.keypad .y{background:#f2c81d}.keypad .w{background:#f4f4f4}.keypad .r{background:#ee3340}
-.keypad span.hit{filter:brightness(1.5);transform:translateY(1px)}
-.ctrl.run .keypad span{animation:kblink .3s steps(2) infinite}
-@keyframes kblink{50%{filter:brightness(1.7)}}
-.pend{position:absolute;right:100%;top:34%;margin-right:8px;width:clamp(34px,5.5vw,50px);border-radius:8px;padding:5px;background:linear-gradient(#b0b0b0,#878787);box-shadow:inset 0 3px 4px #fff8,0 6px 10px #0003;z-index:2}
-.pend .ps{display:block;aspect-ratio:1.3;border-radius:4px;background:#eef0f1;box-shadow:inset 0 2px 3px #0002}
-.pend .pk{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:5px}
-.pend .pk i{height:6px;border-radius:2px;background:#1f8ad6}.pend .pk i.r{background:#ee3340}
-.pend::after{content:"";position:absolute;left:40%;top:100%;width:calc(100% + 14px);height:34px;border:4px solid #333;border-top:0;border-right:0;border-radius:0 0 0 22px}
-.ybox{position:absolute;right:80%;bottom:-8px;width:clamp(128px,22vw,200px);border-radius:16px;padding:10px 10px 12px;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;z-index:3;background:linear-gradient(160deg,#ffdc55,#f0b80f);box-shadow:inset 0 6px 10px #fff9,inset 0 -8px 12px #b0800066,0 12px 18px #0004}
-.lever{position:relative;height:clamp(58px,9vw,82px);border:0;padding:0;border-radius:10px;cursor:pointer;background:linear-gradient(90deg,#9a9a9a,#ececec 45%,#9a9a9a);box-shadow:inset 0 0 0 3px #7a7a7a,0 3px 4px #0003}
-.lever b{position:absolute;left:50%;top:10%;width:34%;height:48%;margin-left:-17%;border-radius:6px;background:#2d2d2d;transition:top .25s cubic-bezier(.4,1.6,.6,1)}
-.lever.r b{top:-34%;height:70%;width:28%;margin-left:-14%;border-radius:8px 8px 4px 4px;background:linear-gradient(90deg,#222,#555 50%,#222)}
-.ctrl.run .lever b{top:44%}.ctrl.run .lever.r b{top:10%}
-.yc{display:flex;flex-direction:column;align-items:center;gap:6px}
-.yc .lbl{padding:2px 6px;background:#f4f4f4;border-radius:4px;font-size:10px;letter-spacing:1px;color:#444;font-weight:700;box-shadow:inset 0 -2px 0 #0001}
-.yc .bb{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8ad0ff,#1f88d4);box-shadow:0 2px 0 #0d5a99}
-#goBtn{width:clamp(42px,7vw,58px);aspect-ratio:1;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#ff9a9a,#e8202f 60%,#a8101c);box-shadow:0 6px 0 #8a0f18,0 9px 12px #0005;transition:transform .1s,box-shadow .1s;animation:goPulse 1.6s ease-in-out infinite}
-#goBtn:hover{filter:brightness(1.08)}
-#goBtn:active,.ctrl.run #goBtn{transform:translateY(5px);box-shadow:0 1px 0 #8a0f18,0 2px 4px #0005}
-#goBtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@keyframes goPulse{50%{box-shadow:0 6px 0 #8a0f18,0 0 0 10px #ff3b4a33,0 9px 12px #0005}}
-.callout{position:absolute;bottom:calc(100% + 12px);left:0;right:0;margin:auto;width:max-content;background:#fff;color:#c4263a;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px;box-shadow:0 4px 10px #0003;animation:bob 1.6s ease-in-out infinite;pointer-events:none}
+.house{position:relative;width:100%;max-width:290px;margin:0 auto;aspect-ratio:258/168;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.house>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 8px #7a42142e)}
+.hw{position:absolute;top:51.8%;width:16.3%;height:29.2%;border:3px solid #fff;border-radius:50% 50% 3px 3px/42% 42% 3px 3px;background:radial-gradient(circle at 50% 40%,#fff3c4,#ffd978);overflow:hidden;isolation:isolate}
+.hw.l{left:18.6%}.hw.r{left:65.1%}
+.hw img{position:absolute;left:3%;bottom:-3%;width:94%;height:92%;object-fit:contain;object-position:50% 100%;animation:peekUp 6s ease-in-out infinite}
+.hw.r img{animation-delay:-3s}
+@keyframes peekUp{0%,5%{transform:translateY(108%)}13%{transform:translateY(-5%)}18%,84%{transform:none}95%,100%{transform:translateY(108%)}}
+.puff{opacity:0;animation:puff 3.6s ease-out infinite}.puff.b{animation-delay:1.2s}.puff.c{animation-delay:2.4s}
+@keyframes puff{0%{opacity:0;transform:translateY(6px)}25%{opacity:.95}100%{opacity:0;transform:translate(9px,-26px)}}
+#goBtn,#goBtn:active{position:absolute;left:36.4%;top:53%;width:27.2%;aspect-ratio:1;padding:0;border-radius:50%;background:none;box-shadow:0 4px 0 #8a4a1f88;transition:transform .12s,box-shadow .12s;animation:goPulse 1.6s ease-in-out infinite}
+#goBtn svg{display:block;width:100%;height:100%;overflow:visible}
+#goBtn .sw{animation:spin 14s linear infinite}
+#goBtn:hover{filter:brightness(1.05)}
+#goBtn:active,.ctrl.run #goBtn{transform:translateY(3px) scale(.95);box-shadow:0 1px 0 #8a4a1f88;animation:none}
+.ctrl.run #goBtn .sw{animation-duration:.7s}
+.ctrl.run .house{animation:jelly .6s ease-in-out 2}
+.ctrl.run .hw{animation:glow .3s steps(2) infinite}
+@keyframes goPulse{50%{box-shadow:0 4px 0 #8a4a1f88,0 0 0 8px #ff9aa566}}
+@keyframes jelly{25%{transform:scale(1.04,.95)}55%{transform:scale(.97,1.05)}80%{transform:scale(1.01,.99)}}
+@keyframes glow{50%{background:#fffbe6}}
+.row .snow{position:relative;padding-top:15px}
+.snow::before{content:"";position:absolute;left:3px;right:3px;top:-7px;height:22px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath d='M8 13Q2 4 14 3H186Q198 4 192 13Q186 19 178 13Q170 7 162 14Q152 24 142 13Q134 7 124 12Q114 19 104 12Q96 7 86 14Q76 23 66 13Q58 7 48 13Q38 20 28 13Q18 7 8 13Z' fill='%23fff'/%3E%3Cpath d='M22 6H78' stroke='%23dcebf8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;filter:drop-shadow(0 1px 1px #7a4a1055)}
+.callout{position:absolute;bottom:calc(100% + 9px);z-index:3;left:0;right:0;margin:auto;width:max-content;background:#fff;color:#c4263a;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px;box-shadow:0 4px 10px #0003;animation:bob 1.6s ease-in-out infinite;pointer-events:none}
 .callout::after{content:"";position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
-@media(max-width:560px){.floor{flex-direction:column;align-items:stretch;padding:0 12px 14px}.ctrl{flex:none;margin:14px 0 0;display:flex;justify-content:center;padding-top:44px}.pend,.bluebox{display:none}.ybox{position:relative;right:auto;bottom:auto;flex:none;width:min(240px,70%);padding:12px 12px 14px;gap:12px}.lever{height:92px}#goBtn{width:70px}.callout{font-size:13px}}
+@media(max-width:560px){.floor{flex-direction:column;align-items:stretch;padding:0 12px 14px}.ctrl{flex:none;margin:0}}
 @keyframes marq{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 .belt{height:22px;border-radius:12px;background:repeating-linear-gradient(90deg,#2b2b2b 0 16px,#3d3d3d 16px 32px);animation:beltmv .9s linear infinite;border:3px solid #151515;margin:0 -4px 12px}
 @keyframes beltmv{to{background-position:32px 0}}
@@ -325,7 +320,7 @@ body:has(#player.on) .view{padding-bottom:190px}
 #cardOut.on{display:block;animation:pop .6s}
 @keyframes pop{from{opacity:0;transform:scale(.92)}}
 canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;margin:10px auto;box-shadow:0 10px 40px #000a}
-.xbtn{display:inline-block;text-decoration:none;background:linear-gradient(#2b8a54,#1c6b3d);color:#fff;box-shadow:0 4px 0 #0f4526}
+.xbtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:linear-gradient(#2b8a54,#1c6b3d);color:#fff;box-shadow:0 4px 0 #0f4526}
 .xbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #0f4526}
 .hs-t{font-weight:700;color:#a51d2b;margin:0 0 10px}
 .hs-i{display:block;margin:0 auto;max-width:100%;max-height:52vh;border-radius:10px;box-shadow:0 6px 18px #0004;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
@@ -347,9 +342,117 @@ canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;m
 @keyframes fly{from{transform:translateX(-250px)}to{transform:translateX(calc(100vw + 40px))}}
 @keyframes flyR{from{transform:translateX(calc(100vw + 40px))}to{transform:translateX(-250px)}}
 
+@media(max-width:560px){
+ .view{min-height:100svh;padding:10px 12px 74px}
+ h1{font-size:32px;margin:0 0 2px}
+ h2{font-size:19px;margin:2px 0 6px}
+ p.sub{font-size:13.5px;line-height:1.5;margin-bottom:8px;text-wrap:balance}
+ #v-factory p.sub{font-size:clamp(12px,3.3vw,13.5px)}
+ #v-factory p.sub br{display:none}
+ #credit{font-size:11px;padding:2px 10px}
+ .clouds{height:66px;background-size:80px 51px,80px 63px;background-position:0 100%,40px 100%}
+ .row{gap:8px;margin-top:10px}
+ nav{gap:8px;margin:8px 0 4px}
+ .row button,.row .btn,nav button{font-size:15px;line-height:24px;padding:10px 16px}
+ .row button.ghost,nav button.ghost{padding:8px 14px}
+ .card .row button,.paper .row button{font-size:16px;min-width:72%}
+ .seg{margin:8px auto}
+ .card{padding:12px;margin:6px auto;border-radius:18px}
+ .left{font-size:13px;margin-top:8px}
+ .steps{margin:2px auto 4px}
+ .steps .dot{width:30px;height:30px;font-size:14px;border-width:2px}
+ .steps li.ok .dot::after{font-size:14px}
+ .steps li.on .dot{transform:scale(1.15)}
+ .steps::before,.steps::after{top:13px}
+ .steps .lb{font-size:10.5px}
+ .ititle .c{font-size:clamp(46px,9.6vh,80px)}
+ .ititle .m{font-size:clamp(22px,4.3vh,34px)}
+ .ititle .h{font-size:clamp(17px,3.1vh,26px)}
+ .arch{width:min(300px,58vw,42vh);height:min(55vh,500px)}
+ .txt{width:60vw;padding:6px 8px}
+ .txt b{font-size:15.5px}.txt small{font-size:11px}
+ #knocks{font-size:19px;height:25px}
+ #factory{margin-top:4px;border-width:5px;border-radius:20px;padding-top:12px}
+ #factory .beam{height:12px}
+ #lights{height:20px}
+ .signrow{margin-top:0}
+ .swr{width:46px}
+ .sign{border-width:3px;border-radius:12px;padding:4px 9px;box-shadow:0 4px 0 #7a142055}
+ .sign b{font-size:13.5px}.sign small{font-size:10.5px}
+ .wins{gap:12px;margin:9px 0 4px}
+ .wins img{height:56px}
+ .wins i{width:44px;border-width:5px}
+ .floor{margin-top:2px;padding:0 10px 10px}
+ .line{padding-top:48px}
+ .gantry{height:48px}
+ .gantry .rail{top:2px;height:14px;box-shadow:0 6px 0 #3c3c3c,0 10px 9px #0003,inset 0 3px 4px #fff9}
+ .gantry .head{top:18px;transform:scale(.78);transform-origin:0 0}
+ .track{height:64px}
+ .bx{margin-right:13px}
+ .bx svg{width:52px;height:52px}
+ .belt2{height:24px;padding:4px 10px}
+ .ctrl{margin-top:6px;padding-top:34px}
+ .house{width:226px}
+ .callout{font-size:12px;padding:4px 11px;bottom:calc(100% + 5px)}
+ #pv,#pv2{margin-bottom:8px}
+ #pv .pvi img{width:104px!important}
+ #pv small,#pv2 small{font-size:12.5px}
+ #pv2 .pvi{margin-bottom:-18px}
+ #pv2 .pvi img{width:72px!important}
+ #pv2>svg{width:98px;height:98px}
+ .gifts{gap:6px}
+ .gifts label{width:calc((100% - 18px)/4);padding:6px 2px;font-size:11px}
+ .gifts label>span{min-height:40px}
+ .gifts label img{max-width:60px}
+ .wraps{gap:6px}
+ .wraps label{padding:5px 3px 6px;font-size:11px}
+ .wraps label>span{transform:scale(.82);margin:-5px 0 -4px}
+ .paper{padding:18px 14px 14px;margin:6px auto}
+ .paper label{font-size:13px;margin-top:4px}
+ .paper .pmini{font-size:13px;margin:2px 0}
+ input[type=text],textarea{padding:9px 12px;margin:4px 0}
+ #err:empty{display:none}
+ .wbar{margin:8px auto 4px}
+ .station{max-width:320px;margin-top:0}
+ .wb{transform:scale(.76);transform-origin:50% 100%}
+ .wb .tg{left:150px;top:200px}
+ .wb.done{animation-name:joyS}
+ .hint{margin-top:10px}
+ #player{bottom:calc(30px + env(safe-area-inset-bottom))}
+ .scene{height:min(50svh,380px);margin:8px auto}
+ #santaMsg{font-size:15.5px}
+ .santa{width:190px}
+ .env{width:min(320px,78vw);margin:120px auto 20px}
+ canvas#cert{width:auto!important;max-width:100%;max-height:56svh;margin:6px auto}
+ .savehint{font-size:13px;margin-top:8px}
+ #tagline{margin-top:8px}
+ #searchRow input{max-width:none!important}
+ .wall{gap:10px}
+ .note{padding:11px 12px;font-size:15px}
+ .note .o{font-size:12px}
+ .note .o svg{width:36px;height:36px}
+ .tip{padding:16px}
+}
+@media(max-width:560px) and (max-height:600px){
+ h1{font-size:28px}
+ .wins{margin:7px 0 2px}
+ .wins img{height:40px}
+ .wins i{width:32px;border-width:4px}
+ .line{padding-top:42px}
+ .gantry{height:42px}
+ .gantry .head{top:16px;transform:scale(.7)}
+ .ctrl{margin-top:4px;padding-top:30px}
+ .house{width:178px}
+ #pv .pvi img{width:78px!important}
+ #pv2 .pvi img{width:58px!important}
+ #pv2>svg{width:78px;height:78px}
+ canvas#cert{max-height:52svh}
+}
+@keyframes joyS{40%{transform:scale(.82) rotate(-2deg)}70%{transform:scale(.745) rotate(1deg)}}
+
 @media(prefers-reduced-motion:reduce){
  .icat,.icat .shut{animation:none}
- .spark,#lights i,.mach .gear,.belt,.belt2 i,.gantry .head,.gantry .drop,#goBtn,.callout,.wins i,#pv .pvi,#pv2 .pvi,.sleigh .inner,.fl span,.fl::after{animation:none}
+ .spark,#lights i,.mach .gear,.belt,.belt2 i,.gantry .head,.gantry .drop,#goBtn,#goBtn .sw,.hw img,.puff,.callout,.wins i,#pv .pvi,#pv2 .pvi,.sleigh .inner,.fl span,.fl::after{animation:none}
  #beltRow{animation-duration:400s}
  .santa{display:none}#mistle.swing{animation:none}
 }
@@ -375,7 +478,7 @@ canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;m
 
 <section class="view" id="v-factory">
   <h1>Santa's Gift Factory</h1>
-  <p class="sub">คืนนี้คุณคือพนักงานห่อของขวัญของซานต้า 🎅<br>เลือกของขวัญ ใส่คำอธิษฐานลงกล่อง ห่อให้สวย แล้วส่งขึ้นรถเลื่อน</p>
+  <p class="sub">คืนนี้คุณคือพนักงานห่อของขวัญของซานต้า 🎅 <br><span style="display:inline-block">เลือกของขวัญ</span> ใส่คำอธิษฐานลงกล่อง ห่อให้สวย แล้วส่งขึ้นรถเลื่อน</p>
   <div id="factory">
     <div class="beam"></div>
     <div id="lights"></div>
@@ -387,21 +490,20 @@ canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;m
         <div class="belt-area"><div class="track"><div id="beltRow"></div></div><div class="belt2"><i></i></div></div>
       </div>
       <div class="ctrl" id="ctrl">
-        <div class="pend" aria-hidden="true"><span class="ps"></span><span class="pk"><i></i><i></i><i class="r"></i><i class="r"></i></span></div>
-        <div class="bluebox">
-          <i class="screw" style="left:10px;top:10px"></i><i class="screw" style="right:10px;top:10px"></i><i class="screw" style="left:10px;bottom:10px"></i><i class="screw" style="right:10px;bottom:10px"></i>
-          <div class="top">
-            <div class="side"><span class="rb"></span><span class="pill w"></span><span class="pill y"></span></div>
-            <div class="screen" id="mScreen" aria-live="polite"></div>
-            <div class="side"><span class="rb"></span><span class="pill y"></span><span class="pill w"></span></div>
-          </div>
-          <div class="keypad" id="keypad" aria-hidden="true"></div>
-        </div>
-        <div class="ybox">
-          <button class="lever" type="button" tabindex="-1" aria-hidden="true" data-go><b></b></button>
-          <div class="yc"><span class="lbl">START</span><span class="bb"></span><button id="goBtn" type="button" aria-label="กดปุ่มแดงเพื่อเริ่มห่อของขวัญ"></button></div>
-          <button class="lever r" type="button" tabindex="-1" aria-hidden="true" data-go><b></b></button>
-          <div class="callout">กดปุ่มแดง เริ่มห่อ! 🎁</div>
+        <div class="house" id="house">
+          <svg viewBox="16 0 258 168" aria-hidden="true"><defs><linearGradient id="gbread" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf8b4e"/><stop offset="1" stop-color="#b06a33"/></linearGradient></defs>
+            <g fill="#fff"><circle class="puff" cx="205" cy="4" r="6"/><circle class="puff b" cx="205" cy="4" r="5"/><circle class="puff c" cx="205" cy="4" r="7"/></g>
+            <rect x="195" y="12" width="20" height="34" rx="3" fill="#a9582a"/><rect x="191" y="8" width="28" height="9" rx="4.5" fill="#fff"/>
+            <g transform="translate(28 74) scale(1 1)" fill="none" stroke-width="11"><path d="M0 90V16a13 13 0 0 1 26 0v6" stroke="#fff" stroke-linecap="round"/><path d="M0 90V16a13 13 0 0 1 26 0v6" stroke="#e02c3a" stroke-dasharray="8 9"/></g><g transform="translate(262 74) scale(-1 1)" fill="none" stroke-width="11"><path d="M0 90V16a13 13 0 0 1 26 0v6" stroke="#fff" stroke-linecap="round"/><path d="M0 90V16a13 13 0 0 1 26 0v6" stroke="#e02c3a" stroke-dasharray="8 9"/></g>
+            <rect x="48" y="66" width="194" height="98" rx="12" fill="url(#gbread)"/><path d="M55 157q6-8 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0 12 0" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+            <path d="M145 8Q150 6 155 10L262 66Q268 76 256 84H34Q22 76 28 66L135 10Q140 6 145 8Z" fill="#a9582a"/>
+            <path d="M145 4Q152 3 158 8L268 64Q276 74 264 78Q256 80 250 74Q242 66 234 75Q226 88 216 76Q208 67 199 75Q190 84 181 75Q172 67 163 76Q153 90 143 76Q134 67 126 75Q117 84 108 75Q99 67 91 76Q81 88 73 75Q65 66 56 74Q48 82 38 78Q16 76 22 64L132 8Q138 3 145 4Z" fill="#fff"/>
+            <path d="M145 22L216 60H74Z" fill="#c77f43" stroke="#fff" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+            <path d="M145 54c-9-7-13-11-10-16 3-4 8-2 10 2 2-4 7-6 10-2 3 5-1 9-10 16z" fill="#e8404c"/><circle cx="106" cy="53" r="5" fill="#5cc27a"/><circle cx="184" cy="53" r="5" fill="#ffd04e"/>
+            <path d="M18 168Q18 158 30 159Q38 153 47 160Q55 160 56 168ZM234 168Q236 160 244 160Q252 153 260 159Q272 158 272 168Z" fill="#fff"/></svg>
+          <span class="hw l" aria-hidden="true"><img alt=""></span><span class="hw r" aria-hidden="true"><img alt=""></span>
+          <button id="goBtn" type="button" aria-label="กดลูกอมเพื่อเริ่มห่อของขวัญ"><svg viewBox="-36 -36 72 72" aria-hidden="true"><circle r="35" fill="#fff"/><g class="sw" fill="#e02c3a"><path d="M0 0C10-6 18-18 0-30A30 30 0 0 1 15-25.98C22-14 12-3 0 0Z" transform="rotate(0)"/><path d="M0 0C10-6 18-18 0-30A30 30 0 0 1 15-25.98C22-14 12-3 0 0Z" transform="rotate(60)"/><path d="M0 0C10-6 18-18 0-30A30 30 0 0 1 15-25.98C22-14 12-3 0 0Z" transform="rotate(120)"/><path d="M0 0C10-6 18-18 0-30A30 30 0 0 1 15-25.98C22-14 12-3 0 0Z" transform="rotate(180)"/><path d="M0 0C10-6 18-18 0-30A30 30 0 0 1 15-25.98C22-14 12-3 0 0Z" transform="rotate(240)"/><path d="M0 0C10-6 18-18 0-30A30 30 0 0 1 15-25.98C22-14 12-3 0 0Z" transform="rotate(300)"/></g><path d="M-22-13A25 25 0 0 1-6-25" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><circle r="16" fill="#fff"/><text y="5" text-anchor="middle" font-family="Mali" font-weight="700" font-size="14" fill="#c4232f">ห่อ!</text></svg></button>
+          <div class="callout">กดลูกอม เริ่มห่อ! 🍬</div>
         </div>
       </div>
     </div>
@@ -414,28 +516,28 @@ canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;m
 
 <section class="view" id="v-pick">
   <ol class="steps"></ol>
-  <h2>เลือกของขวัญที่จะใส่กล่อง</h2>
+  <div class="hd"><button class="bk" aria-label="กลับโรงงาน" onclick="go('factory')">‹</button><h2>เลือกของขวัญที่จะใส่กล่อง</h2></div>
   <div class="card">
     <div id="pv" aria-live="polite"></div>
     <div class="gifts" id="gifts" role="radiogroup" aria-label="ของขวัญ"></div>
     <p class="left" id="left2"></p>
-    <div class="row"><button class="ghost" onclick="go('factory')">กลับโรงงาน</button><button onclick="go('paper')">ต่อไป: เลือกกระดาษห่อ ›</button></div>
+    <div class="row"><button class="snow" onclick="go('paper')">ต่อไป: เลือกกระดาษห่อ ›</button></div>
   </div>
 </section>
 <section class="view" id="v-paper">
   <ol class="steps"></ol>
-  <h2>เลือกกระดาษห่อ</h2>
+  <div class="hd"><button class="bk" aria-label="กลับไปเลือกของขวัญ" onclick="go('pick')">‹</button><h2>เลือกกระดาษห่อ</h2></div>
   <div class="card">
     <div id="pv2" aria-live="polite"></div>
     <div class="wraps" id="wraps" role="radiogroup" aria-label="กระดาษห่อ"></div>
     <p class="left" id="left3"></p>
-    <div class="row"><button class="ghost" onclick="go('pick')">‹ เปลี่ยนของขวัญ</button><button onclick="go('write')">ต่อไป: เขียนคำอธิษฐาน ›</button></div>
+    <div class="row"><button class="snow" onclick="go('write')">ต่อไป: เขียนคำอธิษฐาน ›</button></div>
   </div>
 </section>
 
 <section class="view" id="v-write">
   <ol class="steps"></ol>
-  <h2>เขียนคำอธิษฐานใส่การ์ด</h2>
+  <div class="hd"><button class="bk" aria-label="กลับไปเลือกกระดาษห่อ" onclick="go('paper')">‹</button><h2>เขียนคำอธิษฐานใส่การ์ด</h2></div>
   <div class="paper">
     <div class="pmini" id="wmini"></div>
     <label for="name">ชื่อพนักงาน (ชื่อของคุณ)</label>
@@ -444,7 +546,7 @@ canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;m
     <textarea id="wish" rows="4" maxlength="160" placeholder="เขียนคำอธิษฐาน (ไม่เกิน 160 ตัวอักษร)"></textarea>
     <p class="left" id="left"></p>
     <p id="err"></p>
-    <div class="row"><button class="ghost" style="color:#a8323b;border-color:#a8323b" onclick="go('paper')">‹ เปลี่ยนกระดาษห่อ</button><button id="send">ใส่ลงกล่อง แล้วเริ่มห่อ 🎀</button></div>
+    <div class="row"><button class="snow" id="send">ใส่ลงกล่อง แล้วเริ่มห่อ 🎀</button></div>
   </div>
 </section>
 
@@ -465,7 +567,7 @@ canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;m
     <div class="bench"></div>
   </div>
   <p class="sub hint">✨ แตะของตกแต่งที่ลอยขึ้นมา เพื่อฟังเสียงอวยพรจาก RIIZE 🎧</p>
-  <div class="row"><button id="toSanta" hidden onclick="sendSanta()">🛷 ส่งให้ซานต้า</button></div>
+  <div class="row"><button class="snow" id="toSanta" hidden onclick="sendSanta()">🛷 ส่งให้ซานต้า</button></div>
 </section>
 
 <section class="view" id="v-santa">
@@ -484,21 +586,20 @@ canvas#cert{width:min(430px,90vw);height:auto;border-radius:12px;display:block;m
   <div class="env" id="env"><div class="eb"></div><img class="pc" id="pcImg" alt=""><div class="ef"></div><div class="fp"></div><div class="seal">🎅</div><div class="to" id="envTo"></div></div>
   <div id="cardOut">
     <canvas id="cert" width="1080" height="750" aria-label="โปสการ์ดจากซานต้า"></canvas>
-    <div class="row"><button id="fmtL" onclick="setFmt('land')">โพสต์ 4:5</button><button id="fmtS" class="ghost" onclick="setFmt('story')">สตอรี่ 9:16</button></div>
+    <div class="seg" role="group" aria-label="ขนาดการ์ด"><button id="fmtL" class="on" onclick="setFmt('land')">โพสต์ 4:5</button><button id="fmtS" onclick="setFmt('story')">สตอรี่ 9:16</button></div>
     <p class="savehint">อย่าลืมเซฟการ์ดก่อนโพสต์ลง X นะคะ</p>
-    <div class="row"><button id="dl">💾 บันทึกรูป</button><a class="btn xbtn" id="postX" target="_blank" rel="noopener">𝕏 โพสต์ลง X</a></div>
+    <div class="row"><button class="snow" id="dl">💾 บันทึกรูป</button><a class="btn xbtn snow" id="postX" target="_blank" rel="noopener">𝕏 โพสต์ลง X</a></div>
     <p class="sub" id="tagline"></p>
-    <div class="row"><button class="ghost" id="again" onclick="go('pick')">🎁 ห่ออีกกล่อง</button><button class="ghost" onclick="go('factory')">กลับโรงงาน</button></div>
+    <button class="lk" onclick="go('factory')">กลับโรงงาน</button>
   </div>
 </section>
 
 <section class="view" id="v-wall">
-  <h2>คำอธิษฐานของทุกคน</h2>
-  <div class="row" style="margin:0 0 10px"><button id="tabAll" onclick="wallTab('all')">ทั้งหมด</button><button id="tabMine" class="ghost" onclick="wallTab('mine')">โปสการ์ดของฉัน</button></div>
-  <div class="row" id="searchRow" style="margin:0 0 12px"><input type="text" id="q" placeholder="ค้นหาตามชื่อ" maxlength="30" style="max-width:260px;margin:0"><button onclick="wallSearch()">ค้นหา</button></div>
+  <div class="hd"><button class="bk" aria-label="กลับโรงงาน" onclick="go('factory')">‹</button><h2>คำอธิษฐานของทุกคน</h2></div>
+  <div class="seg" role="group" aria-label="เลือกรายการ"><button id="tabAll" class="on" onclick="wallTab('all')">ทั้งหมด</button><button id="tabMine" onclick="wallTab('mine')">โปสการ์ดของฉัน</button></div>
+  <div class="row" id="searchRow" style="margin:0 0 12px"><input type="text" id="q" placeholder="🔍 ค้นหาตามชื่อ" aria-label="ค้นหาตามชื่อ" enterkeyhint="search" maxlength="30" style="max-width:320px;margin:0"></div>
   <div class="wall" id="wallList"></div>
   <div class="row" id="wpager"></div>
-  <nav><button class="ghost" onclick="go('factory')">กลับไปที่โรงงาน</button></nav>
 </section>
 
 <div class="back" id="back"></div>
@@ -754,14 +855,14 @@ async function loadBelt(){
   drawFactory()}catch(e){}}
 
 
-const SCREEN0='พร้อมห่อ! 🎁<small>กดปุ่มแดงเพื่อเริ่ม</small>';
-$('#mScreen').innerHTML=SCREEN0;
-$('#keypad').innerHTML=['y','w','r','w','y','w','r','y','w','r','y','w','w','r','y','r','y','w','y','w'].map(c=>`<span class="${c}"></span>`).join('');
-$('#keypad').addEventListener('click',ev=>{const s=ev.target.closest('span');if(!s)return;tone(500+Math.random()*700,.08,'square',.05);s.classList.add('hit');setTimeout(()=>s.classList.remove('hit'),140)});
+const PEEK=['bear','cat','deer','dog','duck','stone'].sort(()=>Math.random()-.5).map(n=>`ornaments/friend-${n}.webp`),PEEKS=[...document.querySelectorAll('.hw img')];let pkI=1;
+PEEKS.forEach((im,i)=>{im.src=PEEK[i];im.addEventListener('animationiteration',()=>{do pkI++;while(PEEK[pkI%6]===PEEKS[1-i].getAttribute('src'));im.src=PEEK[pkI%6]})});
+addEventListener('load',()=>PEEK.forEach(u=>{new Image().src=u}));
 function startShift(){const c=$('#ctrl');if(c.classList.contains('run'))return;c.classList.add('run');
- $('#mScreen').innerHTML='กำลังเปิดเครื่อง...<small>⚙️ ⚙️ ⚙️</small>';[523,659,784,1047].forEach((f,i)=>tone(f,.16,'square',.06,i*.12));setTimeout(zip,250);
- setTimeout(()=>{go('pick');c.classList.remove('run');$('#mScreen').innerHTML=SCREEN0},1250)}
-$('#goBtn').addEventListener('click',startShift);document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',startShift));
+ const r=$('#goBtn').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,30);
+ [523,659,784,1047].forEach((f,i)=>tone(f,.16,'square',.06,i*.12));setTimeout(zip,250);
+ setTimeout(()=>{go('pick');c.classList.remove('run')},1250)}
+$('#house').addEventListener('click',startShift);
 
 $('#gifts').innerHTML=GIFTS.map((g,i)=>`<label><input type="radio" name="g" value="${g.id}" ${i?'':'checked'}><span>${itemHTML(g.id,92)}</span><small>${esc(g.label)}</small></label>`).join('');
 $('#wraps').innerHTML=WRAPS.map((w,i)=>`<label title="${esc(w.label)}"><input type="radio" name="w" value="${w.id}" ${i?'':'checked'}><span style='background:${wrapCSS(w,104,'3px 3px')}'></span><small>${esc(w.label)}</small></label>`).join('');
@@ -863,12 +964,12 @@ async function sendSanta(){const e=last;if(!e)return;stopFloaters();go('santa');
  msg.textContent='ซานต้าออกเดินทางแล้ว... มีจดหมายมาถึงคุณ!';await sleep(700*q);
  go('card');openLetter(e)}
 
+const TAGLINE='โพสต์พร้อม '+HASHTAGS.map(h=>'#'+h).join(' ');
 async function openLetter(e){const env=$('#env'),out=$('#cardOut'),q=REDUCE?.3:1;
  env.className='env';env.style.display='';out.classList.remove('on');$('#envTo').textContent='ถึง '+e.name;
- curCert=e;curFmt='land';$('#fmtL').className='';$('#fmtS').className='ghost';
+ curCert=e;segOn('#fmtL','#fmtS',true);curFmt='land';
  await drawCert($('#cert'),e,'land');$('#pcImg').src=$('#cert').toDataURL('image/png');
- $('#again').hidden=playsOf(e.name)>=MAX_PLAYS;
- $('#tagline').textContent='โพสต์พร้อม '+HASHTAGS.map(h=>'#'+h).join(' ');
+ $('#tagline').textContent=TAGLINE;
  await sleep(900*q);env.classList.add('open');noise(.4,2200,.2);
  await sleep(1000*q);env.classList.add('out');noise(.5,3000,.18);
  await sleep(1500*q);env.classList.add('done');
@@ -959,7 +1060,8 @@ async function drawCert(cv,e,fmt,shapeI){
   .forEach(([X,Y,k,r],i)=>{const im=fr[i];if(im)deco(im,cx+X,Y,fz*k*Math.sqrt(im.height/im.width),r)});
  spark(cx-470,B-(S9?220:190),18,'#ffffff');spark(cx+470,T+(S9?250:220),16,'#ffffff');spark(cx+150,T-30,14);spark(cx-160,T-24,11)}
 let curCert=null,curFmt='land';
-function setFmt(f){curFmt=f;$('#fmtL').className=f==='land'?'':'ghost';$('#fmtS').className=f==='story'?'':'ghost';if(curCert)drawCert($('#cert'),curCert,f)}
+function segOn(a,b,first){[[a,first],[b,!first]].forEach(([q,on])=>{const el=$(q);el.className=on?'on':'';el.setAttribute('aria-pressed',on)})}
+function setFmt(f){curFmt=f;segOn('#fmtL','#fmtS',f==='land');if(curCert)drawCert($('#cert'),curCert,f)}
 const dlCanvas=cv=>{const u=cv.toDataURL('image/png');if(matchMedia('(pointer:coarse)').matches)return holdSave(u);
  const a=document.createElement('a');a.download='santa-postcard.png';a.href=u;a.click()};
 function holdSave(u){tip(`<p class="hs-t">แตะค้างที่รูปการ์ด<br>แล้วเลือก “บันทึกรูปภาพ”</p><img class="hs-i" alt="โปสการ์ดจากซานต้า"><div class="row hs-b"><a class="btn" download="santa-postcard.png">ดาวน์โหลดไฟล์</a><button onclick="closeTip()">ปิด</button></div><p class="hs-n">ถ้าแตะค้างแล้วไม่มีเมนูขึ้น ลองเปิดเว็บนี้ใน Safari หรือ Chrome นะคะ</p>`);
@@ -978,20 +1080,23 @@ function report(ts){const k='xmas_rep';let r=[];try{r=JSON.parse(localStorage.ge
  tip('<p>ขอบคุณที่แจ้ง ทีมงานจะตรวจสอบนะคะ</p><button onclick="closeTip()">ปิด</button>')}
 
 const WPAGE=24;let wPage=1,wQ='',wMode='all',wPages=1,myList=[];
-const noteHTML=(e,dl)=>{const g=parseO(e.o).g;return `<div class="note"><div class="o">${boxSVG(e.o,44)}<span>${itemHTML(g,20)} ${esc(itemInfo(g).label)}</span></div><p>${esc(e.wish)}</p><small>— ${esc(e.name)}</small>${dl?`<button class="ghost" onclick="saveCert(${+e.ts})">โปสการ์ด 4:5</button> <button class="ghost" onclick="saveCert(${+e.ts},'story')">สตอรี่ 9:16</button>`:''}</div>`};
-async function saveCert(ts,fmt){const e=myList.find(m=>+m.ts===ts);if(!e)return;const cv=document.createElement('canvas');await drawCert(cv,e,fmt);dlCanvas(cv)}
-function wallTab(m){wMode=m;wPage=1;$('#tabAll').className=m==='all'?'':'ghost';$('#tabMine').className=m==='mine'?'':'ghost';$('#searchRow').style.display=m==='all'?'flex':'none';wallLoad()}
-function wallSearch(){wQ=$('#q').value.trim();wPage=1;wallLoad()}
-$('#q').addEventListener('keydown',e=>{if(e.key==='Enter')wallSearch()});
+const noteHTML=(e,dl)=>{const g=parseO(e.o).g;return `<div class="note"><div class="o">${boxSVG(e.o,44)}<span>${itemHTML(g,20)} ${esc(itemInfo(g).label)}</span></div><p>${esc(e.wish)}</p><small>— ${esc(e.name)}</small>${dl?`<button class="ghost" onclick="openMine(${+e.ts})">💌 เปิดโปสการ์ด</button>`:''}</div>`};
+function openMine(ts){const e=myList.find(m=>+m.ts===ts);if(!e)return;go('card');curCert=e;$('#env').style.display='none';$('#cardOut').classList.add('on');$('#tagline').textContent=TAGLINE;setFmt('land')}
+function wallTab(m){wMode=m;wPage=1;segOn('#tabAll','#tabMine',m==='all');$('#searchRow').style.display=m==='all'?'flex':'none';wallLoad()}
+let qT=null,wReq=0;
+function wallSearch(force){clearTimeout(qT);const q=$('#q').value.trim();if(q===wQ&&force!==true)return;wQ=q;wPage=1;wallLoad()}
+$('#q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(wallSearch,700)});
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){wallSearch(true);e.target.blur()}});
 const wallGo=p=>{wPage=p;wallLoad();scrollTo(0,0)};
 async function getMine(){let a=[];if(SHEET_URL){try{a=(await(await fetch(`${SHEET_URL}?dev=${encodeURIComponent(devId)}`)).json()).items||[]}catch(e){}}
  const m=new Map();[...a,...mine].forEach(e=>m.set(myKey(e),e));return[...m.values()].sort((x,y)=>y.ts-x.ts)}
-async function wallLoad(){const box=$('#wallList'),pg=$('#wpager'),none=t=>`<p class="sub" style="grid-column:1/-1">${t}</p>`;
+async function wallLoad(){const box=$('#wallList'),pg=$('#wpager'),id=++wReq,none=t=>`<p class="sub" style="grid-column:1/-1">${t}</p>`;
  box.innerHTML=none('กำลังโหลด...');
- if(wMode==='mine'){myList=await getMine();pg.innerHTML='';box.innerHTML=myList.length?myList.map(e=>noteHTML(e,1)).join(''):none('ยังไม่มีโปสการ์ดในเครื่อง/เบราว์เซอร์นี้');return}
+ if(wMode==='mine'){const a=await getMine();if(id!==wReq)return;myList=a;pg.innerHTML='';box.innerHTML=myList.length?myList.map(e=>noteHTML(e,1)).join(''):none('ยังไม่มีโปสการ์ดในเครื่อง/เบราว์เซอร์นี้');return}
  let items=[],tot=0,fail=false;
  if(SHEET_URL){try{const d=await(await fetch(`${SHEET_URL}?offset=${(wPage-1)*WPAGE}&limit=${WPAGE}&q=${encodeURIComponent(wQ)}`)).json();items=d.items;tot=d.total}catch(e){fail=true}}
  else{const q=wQ.toLowerCase(),a=mine.filter(e=>!q||e.name.toLowerCase().includes(q)).sort((x,y)=>y.ts-x.ts);tot=a.length;items=a.slice((wPage-1)*WPAGE,wPage*WPAGE)}
+ if(id!==wReq)return;
  wPages=Math.max(1,Math.ceil(tot/WPAGE));box.innerHTML=items.length?items.map(e=>noteHTML(e)).join(''):none(fail?'โหลดไม่สำเร็จ ลองใหม่อีกครั้งนะ':'ไม่พบคำอธิษฐาน');
  pg.innerHTML=wPages>1?`<button class="ghost" ${wPage<=1?'disabled':''} onclick="wallGo(${wPage-1})">‹ ก่อนหน้า</button><span>หน้า ${wPage} / ${wPages}</span><button class="ghost" ${wPage>=wPages?'disabled':''} onclick="wallGo(${wPage+1})">ถัดไป ›</button>`:''}
 

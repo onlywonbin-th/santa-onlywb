@@ -911,7 +911,7 @@ async function drawCert(cv,e,fmt,shapeI){
  const aT=T+(S9?112:86),aH=S9?705:500,aW=S9?690:600;
  if(art){const k=Math.min(aW/art.width,aH/art.height),w=art.width*k,h=art.height*k;x.drawImage(art,cx-w/2,aT+(aH-h)/2,w,h)}
  const yT=aT+aH+(S9?150:110);
- x.textAlign='center';x.fillStyle='#c4263a';let tf=S9?112:100;x.font=F(700,tf,'"Dancing Script", cursive');const tw=x.measureText('Merry Christmas').width;if(tw>580){tf*=580/tw;x.font=F(700,tf,'"Dancing Script", cursive')}x.fillText('Merry Christmas',cx,yT);
+ const mid=(s,Y)=>{x.textAlign='left';x.fillText(s,cx-x.measureText(s).width/2,Y)};x.fillStyle='#c4263a';let tf=S9?112:100;x.font=F(700,tf,'"Dancing Script", cursive');const tw=x.measureText('Merry Christmas').width;if(tw>580){tf*=580/tw;x.font=F(700,tf,'"Dancing Script", cursive')}mid('Merry Christmas',yT);
  let fs=S9?40:34;const msg=santaMsg(e).replace(/\s+ๆ/g,'ๆ');x.font=F(600,fs);x.fillStyle='#9a6440';
  const keep=[e.name,'ความสุขใหม่ๆ','ยิ้มเยอะๆ','เรื่องดีๆ','ขึ้นรถเลื่อน','รถเลื่อน','คืนนี้นะ','คืนนี้','ปีหน้า','รอยยิ้ม','ได้เสมอ','คำอธิษฐาน','ของขวัญ','จุดหมาย','ทุกวัน','หัวใจ','ความใจดี','ความฝัน','คนอื่น','ส่งต่อ','ดีที่สุด','คันนี้','ร้อยเท่า','หิมะตก','โกโก้ร้อน','ซานต้า','พักบ้าง','ดีเด่น','ขอให้'];
  const mw=SH===4?580:S9?640:620,maxL=S9?6:5;let L0=wrap(x,msg,mw,keep);
@@ -919,12 +919,12 @@ async function drawCert(cv,e,fmt,shapeI){
  const minW=Math.max(300,...keep.filter(k=>k&&msg.includes(k)).map(k=>x.measureText(k).width));
  for(let w=mw-12,L;w>minW&&(L=wrap(x,msg,w,keep)).length===L0.length;w-=12)L0=L;
  const lh=fs*1.5,Ls=clampL(L0,maxL);let y=yT+(S9?95:78);
- Ls.forEach((s,i)=>x.fillText(s,cx,y+i*lh));
+ Ls.forEach((s,i)=>mid(s,y+i*lh));
  const fy=B-(S9?150:118);x.strokeStyle='#d6b07c';x.lineWidth=4;x.lineCap='round';
  x.beginPath();x.moveTo(cx-34,fy+6);x.bezierCurveTo(cx-20,fy-26,cx+20,fy-26,cx+34,fy+6);x.stroke();
  [-1,1].forEach(sd=>{x.beginPath();x.moveTo(cx,fy+6);x.bezierCurveTo(cx+sd*30,fy-14,cx+sd*58,fy+24,cx+sd*20,fy+14);x.stroke();
   x.beginPath();x.moveTo(cx+sd*44,fy+8);x.bezierCurveTo(cx+sd*70,fy+20,cx+sd*90,fy+4,cx+sd*104,fy+12);x.stroke()});
- x.fillStyle='#c4a074';x.font=F(600,S9?26:22);x.fillText(CREDIT,cx,fy+(S9?66:56));
+ x.fillStyle='#c4a074';x.font=F(600,S9?26:22);mid(CREDIT,fy+(S9?66:56));
  [[cx-330,yT-58,20],[cx+318,yT-70,26],[cx-262,yT+22,11],[cx+290,yT+14,13],[cx-150,fy-10,12],[cx+160,fy-18,15],[cx-300,T+(S9?150:120),14],[cx+300,T+(S9?160:130),12]].forEach(([X,Y,r],i)=>spark(X,Y,r,i%2?'#f0b93a':'#e8a92c'));
  x.fillStyle='#e3b357';[[cx-210,yT-90],[cx+220,yT-96],[cx-350,yT+60],[cx+352,yT+50],[cx-60,fy+28],[cx+72,fy+30]].forEach(([X,Y])=>{x.beginPath();x.arc(X,Y,4,0,7);x.fill()});
  const deco=(im,X,Y,h,rot=0)=>{if(!im)return;const w=im.width*h/im.height;x.save();x.translate(X,Y);x.rotate(rot);x.shadowColor='rgba(40,0,5,.35)';x.shadowBlur=14;x.shadowOffsetY=6;x.drawImage(im,-w/2,-h/2,w,h);x.restore()};

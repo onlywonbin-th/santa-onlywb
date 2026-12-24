@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Merry Wish-mas · โรงงานห่อของขวัญของซานต้า</title>
-<meta property="og:image" content="https://onlywonbin-th.github.io/santa-onlywb/ornaments/cover.jpg">
+<meta property="og:image" content="https://santa-onlywb.pages.dev/ornaments/cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
@@ -567,7 +567,7 @@ const SANTA_MSGS = [
 ];
 const CREDIT = 'BY: ONLYWONBIN_TH';
 const GOALS = [1000,3000,5000,8000];
-const SITE_URL = '';
+const SITE_URL = 'https://santa-onlywb.pages.dev/';
 const HASHTAGS = ['SANTAONLYWBISH'];
 const shareText = link => `𝑴𝒂𝒌𝒆 𝒂 𝑾𝒊𝒔𝒉 𝒘𝒊𝒕𝒉 𝑺𝒂𝒏𝒕𝒂 𝑶𝑵𝑳𝒀𝑾𝑩 🎅🏻🎄
 
@@ -600,6 +600,7 @@ function go(v){
   if(ol){ol.style.setProperty('--p',(s-1)/(STEPS.length-1));ol.setAttribute('aria-label',`ขั้นที่ ${s} จาก ${STEPS.length}`);
    ol.innerHTML=STEPS.map(([ic,t],i)=>`<li class="${i+1===s?'on':i+1<s?'ok':''}"${i+1===s?' aria-current="step"':''}><span class="dot" aria-hidden="true">${ic}</span><span class="lb">${t}</span></li>`).join('')}
   if(v==='factory')loadBelt();
+  if(v==='write'||v==='wrap')preClips();
   if(v==='wall')wallTab('all');
   if(v==='pick'||v==='paper'){updPreview();updLeft()}
   if(v==='write'){updLeft();$('#wmini').innerHTML=`${boxSVG(curO(),40)}<span>ในกล่อง: ${itemHTML(sel().g,26)} ${esc(itemInfo(sel().g).label)}</span>`}
@@ -815,13 +816,18 @@ let order=[],oi=0,plT=null;
 function nextClip(){if(oi>=order.length){const prev=order[order.length-1];order=CLIPS.map((_,i)=>i).sort(()=>Math.random()-.5);if(order.length>1&&order[0]===prev)order.push(order.shift());oi=0}return CLIPS[order[oi++]]}
 function endClip(){const P=$('#player');P.classList.remove('playing');clearTimeout(plT);plT=setTimeout(()=>P.classList.remove('on'),2600)}
 function stopClip(){clearTimeout(plT);clearInterval(plT);AUD.pause();$('#player').classList.remove('on','playing')}
+let curClip=null;
+function loadClip(c){return c.load||(c.load=fetch(c.src).then(r=>{if(!r.ok)throw new Error('clip');return r.arrayBuffer()}).then(b=>c.url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(e=>{c.load=null;throw e}))}
+const preClips=()=>CLIPS.forEach(c=>{if(c.src)loadClip(c).catch(()=>{})});
 function playClip(){if(AUD.src&&!AUD.paused&&!AUD.ended)return;
  const c=nextClip(),P=$('#player');clearTimeout(plT);clearInterval(plT);AUD.pause();AUD.ontimeupdate=AUD.onended=AUD.onerror=null;
  $('#plName').textContent=c.name;$('#plAv').textContent=c.name[0];
  const subs=c.subs&&c.subs.length?c.subs:[[0,'','']],show=s=>{$('#plKo').textContent=s[1]||'';$('#plTh').textContent=s[2]||''};show(subs[0]);
  P.classList.add('on','playing');
- if(c.src){$('#plNote').textContent='';AUD.src=c.src;AUD.currentTime=0;AUD.play().catch(()=>{});
-  AUD.ontimeupdate=()=>{let s=subs[0];for(const q of subs)if(AUD.currentTime>=q[0])s=q;show(s)};AUD.onended=AUD.onerror=endClip}
+ if(c.src){$('#plNote').textContent='';curClip=c;AUD.src=c.url||c.src;AUD.currentTime=0;AUD.play().catch(()=>{});
+  AUD.ontimeupdate=()=>{let s=subs[0];for(const q of subs)if(AUD.currentTime>=q[0])s=q;show(s)};AUD.onended=endClip;
+  AUD.onerror=()=>{const quit=()=>{AUD.pause();endClip()};if(AUD.src.startsWith('blob:'))return quit();
+   loadClip(c).then(u=>{if(curClip!==c||!P.classList.contains('on'))return;AUD.src=u;AUD.play().catch(()=>{})},quit)}}
  else{$('#plNote').textContent='(ยังไม่ได้ใส่ไฟล์เสียง — ใส่ใน CLIPS)';ding();let i=0;
   plT=setInterval(()=>{if(++i<subs.length)show(subs[i]);else{clearInterval(plT);endClip()}},2800)}}
 $('#plX').onclick=stopClip;

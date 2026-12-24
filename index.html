@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Merry Wish-mas · โรงงานห่อของขวัญของซานต้า</title>
 <meta property="og:image" content="https://santa-onlywb.pages.dev/ornaments/cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -16,7 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--red:#c8283a;--red2:#a51d2b;--gold:#ffc65c;--cream:#fff4e2;--snow:#fffaf3;--pine:#2ea866}
-*{box-sizing:border-box;margin:0}
+*{box-sizing:border-box;margin:0;touch-action:pan-x pan-y}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{height:100%}
 body{font-family:'Mali','Sarabun',sans-serif;color:var(--snow);background-color:var(--red2);background-image:var(--deco),radial-gradient(ellipse at 50% 30%,#d8343f,#a51d2b 78%);background-attachment:fixed;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 canvas#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
@@ -626,7 +627,21 @@ function boxSVG(o,px,blank){const w=blank?{c:'#c9925b',c2:'#b98250',p:'line',r:'
   <rect x="5" y="18" width="54" height="11" rx="3" fill="url(#${id})"/>
   ${blank?'':`<rect x="28" y="18" width="8" height="42" fill="${w.r}"/><path d="M32 18c-6-10-18-8-14-1 2 3 9 3 14 1zM32 18c6-10 18-8 14-1-2 3-9 3-14 1z" fill="${w.r}" stroke="#0003"/><circle cx="32" cy="18" r="3" fill="${w.r}"/>`}</svg>`}
 
-let AC;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+let AC=null,acT=0,acC=0,acWake=-1e9,acOld=false;
+const ac=()=>{if(!AC||(AC.state!=='running'&&performance.now()-acWake>1500))throw new Error('no audio');return AC};
+const nudgeAC=()=>{if(AC&&AC.state!=='running'&&AC.state!=='closed'&&!document.hidden)try{AC.resume().catch(()=>{})}catch(e){}};
+function wakeAC(){
+ const C=window.AudioContext||window.webkitAudioContext,ua=navigator.userActivation,now=performance.now();
+ if(!C||(ua&&!ua.isActive))return;
+ if(AC&&(acOld||AC.state==='interrupted'||AC.state==='closed'||(AC.currentTime===acC&&now-acT>1500))){const o=AC;AC=null;o.onstatechange=null;try{o.close().catch(()=>{})}catch(e){}}
+ if(!AC){try{AC=new C()}catch(e){return}AC.onstatechange=()=>setTimeout(nudgeAC,120);acC=AC.currentTime;acT=now;acOld=false}
+ else if(AC.currentTime!==acC){acC=AC.currentTime;acT=now}
+ if(AC.state!=='running'){acWake=now;nudgeAC()}
+}
+['touchend','click','keydown'].forEach(n=>addEventListener(n,wakeAC,{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)acOld=true;else nudgeAC()});
+addEventListener('pageshow',e=>{if(e.persisted){acOld=true;nudgeAC()}});
+['gesturestart','gesturechange'].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 function tone(f,d,type='sine',v=.25,at=0,f2){try{const a=ac(),o=a.createOscillator(),g=a.createGain(),s=a.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);
   g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.01);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(a.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
 function noise(d=.5,freq=2500,v=.25){try{const a=ac(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*(1-i/c.length);
@@ -816,6 +831,9 @@ let order=[],oi=0,plT=null;
 function nextClip(){if(oi>=order.length){const prev=order[order.length-1];order=CLIPS.map((_,i)=>i).sort(()=>Math.random()-.5);if(order.length>1&&order[0]===prev)order.push(order.shift());oi=0}return CLIPS[order[oi++]]}
 function endClip(){const P=$('#player');P.classList.remove('playing');clearTimeout(plT);plT=setTimeout(()=>P.classList.remove('on'),2600)}
 function stopClip(){clearTimeout(plT);clearInterval(plT);AUD.pause();$('#player').classList.remove('on','playing')}
+const noPlay=e=>{if(e&&e.name==='NotAllowedError')endClip()};
+['ended','pause'].forEach(n=>AUD.addEventListener(n,()=>setTimeout(nudgeAC,150)));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('#player').classList.contains('playing')&&curClip&&AUD.paused&&!AUD.ended)AUD.play().catch(endClip)});
 let curClip=null;
 function loadClip(c){return c.load||(c.load=fetch(c.src).then(r=>{if(!r.ok)throw new Error('clip');return r.arrayBuffer()}).then(b=>c.url=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(e=>{c.load=null;throw e}))}
 const preClips=()=>CLIPS.forEach(c=>{if(c.src)loadClip(c).catch(()=>{})});
@@ -824,10 +842,10 @@ function playClip(){if(AUD.src&&!AUD.paused&&!AUD.ended)return;
  $('#plName').textContent=c.name;$('#plAv').textContent=c.name[0];
  const subs=c.subs&&c.subs.length?c.subs:[[0,'','']],show=s=>{$('#plKo').textContent=s[1]||'';$('#plTh').textContent=s[2]||''};show(subs[0]);
  P.classList.add('on','playing');
- if(c.src){$('#plNote').textContent='';curClip=c;AUD.src=c.url||c.src;AUD.currentTime=0;AUD.play().catch(()=>{});
+ if(c.src){$('#plNote').textContent='';curClip=c;AUD.src=c.url||c.src;AUD.currentTime=0;AUD.play().catch(noPlay);
   AUD.ontimeupdate=()=>{let s=subs[0];for(const q of subs)if(AUD.currentTime>=q[0])s=q;show(s)};AUD.onended=endClip;
   AUD.onerror=()=>{const quit=()=>{AUD.pause();endClip()};if(AUD.src.startsWith('blob:'))return quit();
-   loadClip(c).then(u=>{if(curClip!==c||!P.classList.contains('on'))return;AUD.src=u;AUD.play().catch(()=>{})},quit)}}
+   loadClip(c).then(u=>{if(curClip!==c||!P.classList.contains('on'))return;AUD.src=u;AUD.play().catch(noPlay)},quit)}}
  else{$('#plNote').textContent='(ยังไม่ได้ใส่ไฟล์เสียง — ใส่ใน CLIPS)';ding();let i=0;
   plT=setInterval(()=>{if(++i<subs.length)show(subs[i]);else{clearInterval(plT);endClip()}},2800)}}
 $('#plX').onclick=stopClip;
